@@ -10,6 +10,8 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:image" content="assets/pitopi.png" />
 		<title>Pitopi</title>
+		<meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" href="assets/pitopi.png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,41 +42,86 @@
 				<img src="assets/ss.png" alt="Pitopi chat window" />
 			</figure>
 
+			<p class="section-label">How it works</p>
+			<ol class="steps">
+				<li class="step">
+					<h3>Download a key file</h3>
+					<p>Sign up creates a random <code>.key</code> file that only you hold. Optionally protect it with a password.</p>
+				</li>
+				<li class="step">
+					<h3>Upload it to sign in</h3>
+					<p>No email, phone or password to hand over. Lose the file and the account is gone, by design.</p>
+				</li>
+				<li class="step">
+					<h3>Chat privately</h3>
+					<p>Messages are encrypted in your browser. Compare the safety number to confirm it is really them.</p>
+				</li>
+			</ol>
+
 			<section class="facts">
+				<p class="section-label">Features</p>
 				<div class="facts-grid">
 					<article class="fact fact-wide">
-						<span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+						<span class="fact-icon"
+							><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="4" y="11" width="16" height="10" rx="2" />
+								<path d="M8 11V7a4 4 0 018 0v4" /></svg
+						></span>
 						<h3>End-to-end encrypted</h3>
 						<p>ECDH key exchange and AES-GCM messages. Encryption happens in your browser, so the server only relays ciphertext.</p>
 						<code>ECDH P-256 · AES-GCM</code>
 					</article>
 					<article class="fact">
-						<span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>
+						<span class="fact-icon"
+							><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="8" cy="15" r="4" />
+								<path d="M11 12l9-9M16 7l3 3" /></svg
+						></span>
 						<h3>Key file login</h3>
 						<p>No email, phone or password. An optional password can protect the file.</p>
 					</article>
 					<article class="fact">
-						<span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+						<span class="fact-icon"
+							><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="12" cy="12" r="9" />
+								<path d="M12 7v5l3 2" /></svg
+						></span>
 						<h3>Stories</h3>
 						<p>Images that expire after 12 hours, visible to everyone or selected people.</p>
 					</article>
 					<article class="fact">
-						<span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>
+						<span class="fact-icon"
+							><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="3" y="5" width="18" height="14" rx="2" />
+								<path d="M3 9h18" /></svg
+						></span>
 						<h3>Local history</h3>
 						<p>Optional, encrypted, and stored only on your device.</p>
 					</article>
 					<article class="fact">
-						<span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+						<span class="fact-icon"
+							><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg
+						></span>
 						<h3>Open source</h3>
 						<p>GPL-3.0. Read the code, audit it, fork it.</p>
 						<code>github.com/aardaakpinar/pitopi</code>
 					</article>
 				</div>
 			</section>
+
+			<section class="cta">
+				<svg class="cta-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="8" cy="15" r="4" />
+					<path d="M11 12l9-9M16 7l3 3" />
+				</svg>
+				<h2>Your key is your account.</h2>
+				<p>Turkish, English, Russian and Azerbaijani. Dark and light theme. Installable as a PWA.</p>
+				<a href="https://pitopi.onrender.com/" class="btn">Open app</a>
+			</section>
 		</main>
 
 		<footer>
-			<span>Pitopi</span>
+			<span>Pitopi · GPL-3.0</span>
 			<a href="https://buymeacoffee.com/aardaakpinar">Donate</a>
 		</footer>
 

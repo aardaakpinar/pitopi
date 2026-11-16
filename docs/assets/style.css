@@ -1,12 +1,39 @@
+/* Pitopi landing. Tokens mirror app/assets/style: zinc palette, Instrument Sans, follows the OS colour scheme. */
 :root {
-	--font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	--bg: #09090b;
-	--line: #2a2a2e;
-	--accent: #e4e4e7;
-	--accent-contrast: #09090b;
-	--text: #f4f4f5;
-	--muted: #a1a1aa;
+	--font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--bg: #f4f4f5;
+	--panel: #ffffff;
+	--panel-2: #ededee;
+	--line: #dedee2;
+	--text: #18181b;
+	--muted: #71717a;
+	--accent: #27272a;
+	--accent-contrast: #ffffff;
+	--accent-soft: rgba(39, 39, 42, 0.08);
+	--bubble-them: #ffffff;
+	--bubble-them-text: #18181b;
+	--ok: #15803d;
+	--shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+	--radius: 12px;
 }
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #09090b;
+		--panel: #111113;
+		--panel-2: #19191c;
+		--line: #2a2a2e;
+		--text: #f4f4f5;
+		--muted: #a1a1aa;
+		--accent: #e4e4e7;
+		--accent-contrast: #09090b;
+		--accent-soft: rgba(228, 228, 231, 0.09);
+		--bubble-them: #1c1c20;
+		--bubble-them-text: #f4f4f5;
+		--ok: #4ade80;
+		--shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
+	}
+}
+
 * {
 	box-sizing: border-box;
 }
@@ -27,9 +54,10 @@ a {
 }
 :focus-visible {
 	outline: 2px solid var(--accent);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
+/* ---------- header ---------- */
 .top {
 	display: flex;
 	align-items: center;
@@ -56,31 +84,40 @@ a {
 	font-size: 0.95rem;
 	color: var(--muted);
 }
+.top nav a:not(.btn) {
+	transition: color 0.15s;
+}
 .top nav a:not(.btn):hover {
 	color: var(--text);
 }
 
+/* ---------- buttons (same as .btn-main / .pp-btn) ---------- */
 .btn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	gap: 8px;
 	height: 40px;
 	padding: 0 18px;
 	border-radius: 10px;
+	border: 1px solid transparent;
 	background: var(--accent);
 	color: var(--accent-contrast) !important;
 	font-size: 0.95rem;
 	font-weight: 500;
-	transition: filter 0.15s;
+	transition:
+		filter 0.15s,
+		background 0.15s;
 }
 .btn:hover {
 	filter: brightness(1.08);
 }
 .btn-quiet {
-	background: transparent;
+	background: var(--panel-2);
 	color: var(--text) !important;
-	box-shadow: inset 0 0 0 1px var(--line);
 }
 
+/* ---------- layout ---------- */
 main {
 	max-width: 960px;
 	margin: 0 auto;
@@ -88,7 +125,7 @@ main {
 }
 .hero {
 	padding: 88px 0 56px;
-	max-width: 620px;
+	max-width: 640px;
 }
 .hero h1 {
 	margin: 0 0 20px;
@@ -110,20 +147,75 @@ main {
 
 .shot {
 	margin: 0 0 72px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel);
+	box-shadow: var(--shadow);
+	overflow: hidden;
 }
 .shot img {
 	display: block;
 	width: 100%;
 	height: auto;
-	border-radius: 12px;
-	border: 1px solid var(--line);
 }
 
+.section-label {
+	margin: 0 0 16px;
+	color: var(--muted);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* ---------- how it works ---------- */
+.steps {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin: 0 0 72px;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+.step {
+	counter-increment: step;
+	padding: 24px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--panel);
+}
+.step::before {
+	content: counter(step);
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	margin-bottom: 20px;
+	border-radius: 50%;
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.step h3 {
+	margin: 0 0 6px;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+.step p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+/* ---------- facts ---------- */
 .facts-grid {
 	display: grid;
 	grid-template-columns: repeat(6, 1fr);
 	gap: 12px;
-	margin-bottom: 96px;
+	margin-bottom: 72px;
 }
 .fact {
 	grid-column: span 2;
@@ -132,7 +224,7 @@ main {
 	padding: 24px;
 	border: 1px solid var(--line);
 	border-radius: 14px;
-	background: color-mix(in srgb, var(--text) 3%, transparent);
+	background: var(--panel);
 	transition: border-color 0.15s;
 }
 .fact:hover {
@@ -148,7 +240,7 @@ main {
 	height: 40px;
 	margin-bottom: 40px;
 	border-radius: 10px;
-	background: color-mix(in srgb, var(--accent) 14%, transparent);
+	background: var(--accent-soft);
 	color: var(--accent);
 }
 .fact h3 {
@@ -166,12 +258,47 @@ main {
 	margin-top: 18px;
 	padding: 3px 9px;
 	border-radius: 6px;
-	background: color-mix(in srgb, var(--text) 7%, transparent);
+	background: var(--panel-2);
 	color: var(--text);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.78rem;
 }
 
+/* ---------- closing call to action ---------- */
+.cta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-bottom: 96px;
+	padding: 56px 24px;
+	border: 1px dashed var(--muted);
+	border-radius: var(--radius);
+	text-align: center;
+	transition:
+		border-color 0.15s,
+		background 0.15s;
+}
+.cta:hover {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+.cta-icon {
+	margin-bottom: 14px;
+	color: var(--accent);
+}
+.cta h2 {
+	margin: 0 0 8px;
+	font-size: 1.6rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+.cta p {
+	max-width: 420px;
+	margin: 0 0 24px;
+	color: var(--muted);
+}
+
+/* ---------- footer ---------- */
 footer {
 	display: flex;
 	justify-content: space-between;
@@ -185,6 +312,11 @@ footer a:hover {
 	color: var(--text);
 }
 
+@media (max-width: 720px) {
+	.steps {
+		grid-template-columns: 1fr;
+	}
+}
 @media (max-width: 600px) {
 	.hero {
 		padding-top: 48px;
@@ -207,4 +339,13 @@ footer a:hover {
 	* {
 		transition: none !important;
 	}
+}
+
+.step code {
+	padding: 1px 6px;
+	border-radius: 6px;
+	background: var(--panel-2);
+	color: var(--text);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
 }
